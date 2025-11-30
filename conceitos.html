@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Áreas — Videoteca</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="page-conceitos">
+  <nav id="barra" class="expanded" role="navigation" aria-label="Menu principal">
+    <div id="esquerda" class="nav-left">
+      <div class="links" id="links-desktop">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+
+    <div id="direita" class="nav-right">
+      <button id="toggle-btn" aria-expanded="false" aria-controls="popup" aria-label="Abrir menu">
+        <img class="menu-icon" src="https://cdn-icons-png.flaticon.com/512/4344/4344987.png" alt="Menu">
+      </button>
+      <div id="popup" class="popup" aria-hidden="true" role="menu">
+        <a href="areas.html">Áreas</a>
+        <a href="conceitos.html">Conceitos</a>
+        <a href="medidas.html">Medidas</a>
+        <a href="imgs/segredo.jpg" data-secret="imgs/segredo.jpg" aria-label="Segredo">Segredo</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner-container">
+    <img id="banner_area" src="imgs/3.png" alt="Banner inicial">
+  </div>
+
+ <main>
+    <section class="page-intro" aria-hidden="false">
+      <p>Os principais conceitos da estatística incluem população (o conjunto completo de dados), amostra (uma parte representativa da população), e variáveis (as características que estão sendo medidas).</p>
+    </section>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>População</h1>
+        <p>O conjunto completo de todos os elementos ou indivíduos que estão sendo estudados.</p>
+        <a class="cta" href="#" data-question="conceitos-1">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Populacao.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Amostra</h1>
+        <p>Um subconjunto representativo da população, utilizado para a análise quando não é viável estudar toda a população.</p>
+        <a class="cta" href="#" data-question="conceitos-2">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Amostra.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Variável</h1>
+        <p>Uma característica ou propriedade que pode assumir diferentes valores em uma população ou amostra.</p>
+        <a class="cta" href="#" data-question="conceitos-3">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Variavel.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+       <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Dados</h1>
+        <p>As informações coletadas durante o estudo.</p>
+        <a class="cta" href="#" data-question="conceitos-4">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Dados.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+  </main>
+   <section id="conceitos-section" class="container">
+    <div class="iframe-container hidden" aria-hidden="true">
+      <button id="iframe-close" class="iframe-close" aria-label="Fechar visualizador">×</button>
+      <iframe id="areas-frame" name="areas-frame" src="" title="Conceitos — Videoteca"></iframe>
+    </div>
+  </section>
+  <!-- Question modal for quick practice (copied and adapted from areas.html) -->
+  <div id="question-modal" class="modal hidden" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="question-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Fechar">×</button>
+      <h2 id="question-title">Questão rápida</h2>
+      <p class="question-text"></p>
+      <form id="question-form">
+        <fieldset>
+          <legend class="sr-only">Opções</legend>
+        </fieldset>
+        <div class="modal-actions">
+          <button id="check-answer" type="button" class="cta" disabled>Verificar</button>
+          <button id="close-answer" type="button" class="cta inverted">Fechar</button>
+        </div>
+      </form>
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+  </div>
+  <script>
+    // local question modal logic for conceitos
+    (function (){
+      const questionBank = {
+        'conceitos-1': { 
+          text: 'Em Estatística, o termo população se refere a:', 
+          options: [
+            'O grupo de indivíduos selecionados para o estudo.',
+            'Qualquer conjunto de dados que varia ao longo do tempo.',
+            'O conjunto total de indivíduos, elementos ou eventos que possuem pelo menos uma característica em comum.',
+            'Apenas os indivíduos que apresentam dados completos.',
+            'O menor subconjunto usado para representar um grupo maior.'
+          ], 
+          correct: 'C' 
+        },
+        'conceitos-2': { 
+          text: 'A amostra é:', 
+          options: [
+            'O conjunto total de elementos que se deseja estudar.',
+            'Um subconjunto representativo da população.',
+            'A característica observada em cada elemento da população.',
+            'O valor que aparece com maior frequência no estudo.',
+            'O processo de analisar todos os elementos disponíveis.'
+          ], 
+          correct: 'B' 
+        },
+        'conceitos-3': { 
+          text: 'Em estatística, uma variável é definida como:', 
+          options: [
+            'O instrumento utilizado para coletar dados.',
+            'A medida que calcula a variabilidade do conjunto de dados.',
+            'Uma característica observável que assume diferentes valores entre os elementos da população.',
+            'Um subconjunto de dados agrupados por semelhança.',
+            'O valor que melhor representa o conjunto dos dados.'
+          ], 
+          correct: 'C' 
+        },
+        'conceitos-4': { 
+          text: 'Os dados podem ser definidos como:', 
+          options: [
+            'Valores coletados que representam observações da variável estudada.',
+            'O valor central de um conjunto numérico.',
+            'O método usado para selecionar amostras.',
+            'A análise matemática realizada após o estudo.',
+            'As conclusões finais obtidas pela pesquisa.'
+          ], 
+          correct: 'A' 
+        }
+      };
+      const modal = document.getElementById('question-modal');
+      if (!modal) return;
+      const openCtas = document.querySelectorAll('.cta[data-question]');
+      const closeBtn = modal.querySelector('.modal-close');
+      const checkBtn = document.getElementById('check-answer');
+      const closeAnswer = document.getElementById('close-answer');
+      const form = document.getElementById('question-form');
+      const result = document.getElementById('result');
+      let currentQuestion = null;
+      let answered = false;
+      function renderQuestion(qid) {
+        const qobj = questionBank[qid];
+        if (!qobj) return;
+        currentQuestion = qid;
+        const title = document.getElementById('question-title');
+        const qtext = modal.querySelector('.question-text');
+        title.textContent = 'Questão rápida';
+        qtext.textContent = qobj.text;
+        const fieldset = form.querySelector('fieldset');
+        let html = '<legend class="sr-only">Opções</legend>';
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').slice(0, qobj.options.length);
+        qobj.options.forEach((opt, idx) => {
+          const letter = letters[idx];
+          html += `<label class="option"><input type="radio" name="answer" value="${letter}"> ${letter}) ${opt}</label>`;
+        });
+        fieldset.innerHTML = html;
+      }
+      function showModal(qid) { if (qid) renderQuestion(qid); modal.classList.remove('hidden'); modal.setAttribute('aria-hidden','false'); result.textContent=''; form.reset(); modal.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct','wrong')); checkBtn.disabled=false; checkBtn.style.display=''; answered=false; form.querySelectorAll('input[name="answer"]').forEach(i => i.disabled=false);} 
+      function hideModal(){ modal.classList.add('hidden'); modal.setAttribute('aria-hidden','true'); }
+      openCtas.forEach(a => a.addEventListener('click',(e)=>{ const qid = a.getAttribute('data-question'); e.preventDefault(); if (qid) showModal(qid); else showModal(); }));
+      closeBtn.addEventListener('click', hideModal); closeAnswer.addEventListener('click', hideModal);
+      form.addEventListener('change', () => { const checked = form.querySelector('input[name="answer"]:checked'); if (!answered) { checkBtn.disabled = false; result.textContent=''; modal.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong')); checkBtn.style.display=''; } });
+      checkBtn.addEventListener('click', ()=>{ const checked = form.querySelector('input[name="answer"]:checked'); if (!checked){ result.textContent='Por favor escolha uma alternativa'; result.style.color='#ef4444'; return; } const val = checked.value; modal.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong')); const label = checked.closest('label'); const qobj = questionBank[currentQuestion]; const correctValue = qobj ? qobj.correct : null; if (val===correctValue){ label.classList.add('correct'); result.textContent='Correto! Parabéns.'; result.style.color='#16a34a'; const correctLabel = form.querySelector('input[value="'+correctValue+'"]')?.closest('label'); if (correctLabel) { const correctText = correctLabel.textContent.trim(); result.innerHTML='<span style="color:#16a34a">Correto! Parabéns.</span><div>Gabarito: <strong>'+correctText+'</strong></div>'; } } else { label.classList.add('wrong'); result.textContent='Incorreto. Tente novamente.'; result.style.color='#ef4444'; form.querySelectorAll('input[name="answer"]').forEach(i => i.disabled = false); checkBtn.disabled = true;} if (val === correctValue){ if (form.querySelector('input[value="'+correctValue+'"]').closest('label')) form.querySelector('input[value="'+correctValue+'"]').closest('label').classList.add('correct'); checkBtn.style.display='none'; answered=true; } });
+    })();
+  </script>
+  <script src="index.js"></script>
+  <script>
+    function openParentImage(src) {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.openInParentIframe === 'function') {
+          window.parent.openInParentIframe(src);
+          return;
+        }
+      } catch (e) {
+        // cross-origin or other error — fall through to opening directly
+      }
+      // fallback: open image directly in this document (same behavior when viewed standalone)
+      // Open the same image viewer page we use on index when not embedded in a parent iframe
+      const viewer = 'pages/image-viewer.html?src=' + encodeURIComponent(src);
+      window.location.href = viewer;
+    }
+  </script>
+  <script>
+    // Hide nav when embedded in parent iframe to avoid duplicated menu
+    if (window.self !== window.top) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.getElementById('barra');
+        if (nav) nav.style.display = 'none';
+        document.documentElement.style.setProperty('--nav-height', '0px');
+        document.body.style.paddingTop = '0';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Áreas — Videoteca</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="page-areas">
+  <nav id="barra" class="expanded" role="navigation" aria-label="Menu principal">
+    <div id="esquerda" class="nav-left">
+      <div class="links" id="links-desktop">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+
+    <div id="direita" class="nav-right">
+      <button id="toggle-btn" aria-expanded="false" aria-controls="popup" aria-label="Abrir menu">
+        <img class="menu-icon" src="https://cdn-icons-png.flaticon.com/512/4344/4344987.png" alt="Menu">
+      </button>
+      <div id="popup" class="popup" aria-hidden="true" role="menu">
+        <a href="areas.html">Áreas</a>
+        <a href="conceitos.html">Conceitos</a>
+        <a href="medidas.html">Medidas</a>
+        <a href="imgs/segredo.jpg" data-secret="imgs/segredo.jpg" aria-label="Segredo">Segredo</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner-container">
+    <img id="banner_area" src="imgs/2.png" alt="Banner inicial">
+  </div>
+
+ <main>
+    <section class="page-intro" aria-hidden="false">
+      <p>A estatística é um ramo da matemática aplicada que oferece métodos para coletar, organizar, analisar e interpretar dados, visando a tomada de decisões objetivas. Ela é dividida em três grandes áreas: Estatística Descritiva, Estatística Inferencial e Probabilidade.</p>
+    </section>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Estatística Descritiva</h1>
+        <p>Concentra-se em resumir e descrever as principais características de um conjunto de dados. Utiliza medidas de tendência central, dispersão, tabelas e gráficos para apresentar as informações de forma compreensível.</p>
+        <a class="cta" href="areas.html" data-question="areas-1">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Estatistica Descritiva.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Estatística Inferencial</h1>
+        <p>Permite fazer generalizações, previsões e tirar conclusões sobre uma população maior com base nos dados coletados de uma amostra representativa, utilizando testes estatísticos e considerando a probabilidade de erro.</p>
+        <a class="cta" href="areas.html" data-question="areas-2">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Estatistica Inferencial.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Probabilidade</h1>
+        <p>Estuda a aleatoriedade e a incerteza, fornecendo a base teórica para a estatística inferencial.</p>
+        <a class="cta" href="areas.html" data-question="areas-3">Questões</a>
+      </div>
+      <video id="inicio" src="imgs/Probabilidade.mp4" controls style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);" onclick="this.requestFullscreen()"></video>
+    </header>
+    <section id="areas-section" class="container">
+      <div class="iframe-container hidden" aria-hidden="true">
+        <button id="iframe-close" class="iframe-close" aria-label="Fechar visualizador">×</button>
+        <iframe id="areas-frame" name="areas-frame" src="" title="Área — Videoteca"></iframe>
+      </div>
+    </section>
+  </main>
+  <!-- Gabarito removido da página principal para evitar revelar respostas no corpo do texto -->
+  <!-- Question modal for quick practice -->
+  <div id="question-modal" class="modal hidden" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="question-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Fechar">×</button>
+      <h2 id="question-title">Questão rápida</h2>
+      <p class="question-text">Qual é a área de um retângulo com largura 5 e altura 3?</p>
+      <form id="question-form">
+        <fieldset>
+          <legend class="sr-only">Opções</legend>
+          <label class="option"><input type="radio" name="answer" value="A"> A) 8</label>
+          <label class="option"><input type="radio" name="answer" value="B"> B) 15</label>
+          <label class="option"><input type="radio" name="answer" value="C"> C) 10</label>
+          <label class="option"><input type="radio" name="answer" value="D"> D) 9</label>
+        </fieldset>
+        <div class="modal-actions">
+          <button id="check-answer" type="button" class="cta" disabled>Verificar</button>
+          <button id="close-answer" type="button" class="cta inverted">Fechar</button>
+        </div>
+      </form>
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+  </div>
+  <script src="index.js"></script>
+  <script>
+    function openParentImage(src) {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.openInParentIframe === 'function') {
+          window.parent.openInParentIframe(src);
+          return;
+        }
+      } catch (e) {
+        // cross-origin or other error — fall through to opening directly
+      }
+      // fallback: open image directly in this document (same behavior when viewed standalone)
+      // Open the same image viewer page we use on index when not embedded in a parent iframe
+      const viewer = 'pages/image-viewer.html?src=' + encodeURIComponent(src);
+      window.location.href = viewer;
+    }
+  </script>
+  <script>
+    // question modal logic — dynamic bank and rendering per CTA
+    (function (){
+      const questionBank = {
+        'index-1': { text: 'O que é a média aritmética de 2, 3 e 4?', options: ['2','3','3.5','4'], correct: 'B' },
+        'areas-1': { text: 'Em um conjunto de dados com forte presença de valores extremos (outliers), qual medida de tendência central é a mais adequada?', options: ['Média','Moda','Mediana','Variância','Amplitude'], correct: 'C' },
+        'areas-2': { text: 'Um pesquisador quer estimar a média de altura da população adulta de uma cidade a partir de uma amostra de 100 pessoas. Qual ferramenta estatística ele deve usar principalmente?', options: ['Moda da amostra','Intervalo de confiança','Gráfico de barras','Desvio absoluto','Amplitude interquartílica'], correct: 'B' },
+        'areas-3': { text: 'A probabilidade de chover amanhã é de 30%. Qual é a probabilidade de não chover?', options: ['10%','30%','40%','70%','100%'], correct: 'D' },
+        'conceitos-1': { text: 'Qual é a mediana do conjunto [2, 3, 7]?', options: ['3','4','7','2'], correct: 'A' },
+        'conceitos-2': { text: 'Qual é a média aritmética de [1,2,3,4]?', options: ['2.5','2','3','4'], correct: 'A' },
+        'conceitos-3': { text: 'Qual é a moda do conjunto [1,2,2,3]?', options: ['1','2','3','não existe'], correct: 'B' },
+        'medidas-1': { text: 'Qual fórmula representa a variância populacional?', options: ['Σ(x - μ)² / N','Σ(x - x̄)² / (N - 1)','Σ|x - μ| / N','Σ(x - μ) / N'], correct: 'A' },
+        'medidas-2': { text: 'Qual medida representa tendência central?', options: ['Moda','Amplitude','Variância','Desvio padrão'], correct: 'A' },
+        'medidas-3': { text: 'Qual é o desvio padrão aproximado do conjunto [2,4,6]? (arredonde)', options: ['1.63','2','1.2','3'], correct: 'A' }
+      };
+
+      const modal = document.getElementById('question-modal');
+      if (!modal) return;
+      const openCtas = document.querySelectorAll('.cta[href*="areas.html"], .cta-image-link[href*="areas.html"]');
+      const closeBtn = modal.querySelector('.modal-close');
+      const checkBtn = document.getElementById('check-answer');
+      const closeAnswer = document.getElementById('close-answer');
+      const form = document.getElementById('question-form');
+      const result = document.getElementById('result');
+      let currentQuestion = null;
+      let answered = false;
+
+      function renderQuestion(qid) {
+        const qobj = questionBank[qid];
+        if (!qobj) return;
+        currentQuestion = qid;
+        const title = document.getElementById('question-title');
+        const qtext = modal.querySelector('.question-text');
+        title.textContent = 'Questão rápida';
+        qtext.textContent = qobj.text;
+        const fieldset = form.querySelector('fieldset');
+        let html = '<legend class="sr-only">Opções</legend>';
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').slice(0, qobj.options.length);
+        qobj.options.forEach((opt, idx) => {
+          const letter = letters[idx];
+          html += `<label class="option"><input type="radio" name="answer" value="${letter}"> ${letter}) ${opt}</label>`;
+        });
+        fieldset.innerHTML = html;
+      }
+
+      function showModal(qid) {
+        if (qid) renderQuestion(qid);
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+        result.textContent = '';
+        form.reset();
+        modal.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct','wrong'));
+        checkBtn.disabled = false; // allow click to show error if no selection
+        checkBtn.style.display = '';
+        answered = false;
+        form.querySelectorAll('input[name="answer"]').forEach(i => i.disabled = false);
+      }
+
+      function hideModal() {
+        modal.classList.add('hidden');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      openCtas.forEach(a => a.addEventListener('click', (e) => {
+        const qid = a.getAttribute('data-question') || (new URL(a.href)).searchParams.get('q');
+        // prevent default on local CTA to open modal
+        if (a.classList.contains('cta') || a.classList.contains('cta-image-link')) {
+          e.preventDefault();
+          if (qid) showModal(qid);
+          else showModal();
+        }
+      }));
+
+      closeBtn.addEventListener('click', hideModal);
+      closeAnswer.addEventListener('click', hideModal);
+
+      form.addEventListener('change', (e) => {
+        const checked = form.querySelector('input[name="answer"]:checked');
+        if (!answered) {
+          checkBtn.disabled = false;
+          result.textContent = '';
+          modal.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct','wrong'));
+          checkBtn.style.display = '';
+        }
+      });
+
+      checkBtn.addEventListener('click', () => {
+        const checked = form.querySelector('input[name="answer"]:checked');
+        if (!checked) {
+          result.textContent = 'Por favor escolha uma alternativa';
+          result.style.color = '#ef4444';
+          return;
+        }
+        const val = checked.value;
+        modal.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct','wrong'));
+        const label = checked.closest('label');
+        const qobj = questionBank[currentQuestion];
+        const correctValue = qobj ? qobj.correct : null;
+        if (val === correctValue) {
+          label.classList.add('correct');
+          result.textContent = 'Correto! Parabéns.';
+          result.style.color = '#16a34a';
+          const correctLabel = form.querySelector('input[value="' + correctValue + '"]').closest('label');
+          if (correctLabel) {
+            const correctText = correctLabel.textContent.trim();
+            result.innerHTML = '<span style="color:#16a34a">Correto! Parabéns.</span><div>Gabarito: <strong>' + correctText + '</strong></div>';
+          }
+        } else {
+          label.classList.add('wrong');
+          result.textContent = 'Incorreto. Tente novamente.';
+          result.style.color = '#ef4444';
+          // do NOT show the correct answer; allow retry
+          form.querySelectorAll('input[name="answer"]').forEach(i => i.disabled = false);
+          checkBtn.disabled = true;
+        }
+        if (val === correctValue) {
+          if (form.querySelector('input[value="' + correctValue + '"]').closest('label')) form.querySelector('input[value="' + correctValue + '"]').closest('label').classList.add('correct');
+          checkBtn.style.display = 'none';
+          answered = true;
+        }
+      });
+
+      // open on load when query param provided
+      const initialQ = new URLSearchParams(location.search).get('q');
+      if (initialQ && questionBank[initialQ]) {
+        showModal(initialQ);
+        history.replaceState({}, '', location.pathname + location.hash);
+      }
+
+      // close modal on escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) hideModal();
+      });
+    })();
+  </script>
+  <script>
+    // If this page is displayed inside an iframe on the parent page,
+    // hide the page's own navigation to avoid duplicated header.
+    if (window.self !== window.top) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.getElementById('barra');
+        if (nav) nav.style.display = 'none';
+        // remove top margin/padding that exists for the nav, if present
+        document.documentElement.style.setProperty('--nav-height', '0px');
+        // optionally remove top spacing from body/content
+        document.body.style.paddingTop = '0';
+      });
+    }
+  </script>
+</body>
+</html>

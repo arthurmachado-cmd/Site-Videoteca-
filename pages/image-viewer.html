@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualizador de Imagem</title>
+  <style>
+    /* Use a dark background for the viewer so side bars are black */
+    html,body{height:100%;margin:0;background:#000;display:flex;align-items:center;justify-content:center}
+    .wrap{position:relative;max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+    img{max-width:100%;max-height:100%;border-radius:6px;display:block}
+    /* light/neutral close button so it doesn't create a black bar effect */
+    .close{position:fixed;right:12px;top:12px;background:rgba(255,255,255,0.92);color:#111;border:1px solid rgba(0,0,0,0.06);padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700;z-index:10;backdrop-filter:blur(4px)}
+    .caption{position:fixed;left:12px;bottom:12px;color:#fff;font-size:0.95rem;max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  </style>
+</head>
+<body>
+  <button class="close" aria-label="Fechar" onclick="closeViewer()">Fechar</button>
+  <div class="wrap">
+    <img id="view" src="" alt="Imagem">
+  </div>
+  <div class="caption" id="cap"></div>
+  <script>
+    function getSrc() {
+      const p = new URLSearchParams(location.search);
+      return p.get('src') || '';
+    }
+    const src = decodeURIComponent(getSrc());
+    const img = document.getElementById('view');
+    const cap = document.getElementById('cap');
+    if (src) {
+      // Normalize relative paths: viewer is inside pages/, so a relative path like 'imgs/segredo.jpg'
+      // needs to be rewritten to '../imgs/segredo.jpg' so it resolves correctly.
+      let final = src;
+      const hasProtocol = final.match(/^[a-zA-Z0-9]+:\/\//);
+      if (!hasProtocol && !final.startsWith('/')) {
+        final = '../' + final.replace(/^\.\//, '');
+      }
+      img.src = final;
+      cap.textContent = final;
+    } else {
+      cap.textContent = '';
+    }
+    img.addEventListener('error', () => {
+      cap.innerHTML = 'Imagem não encontrada. <a href="../imgs/README.txt" target="_blank">Veja como adicionar imgs/segredo.jpg</a>';
+      img.style.opacity = 0.2;
+      // show a fallback placeholder SVG if the original image fails
+      try {
+        img.src = (location.origin ? location.origin : '') + '/imgs/segredo-fallback.svg';
+      } catch (e) {
+        // fallback to relative path
+        img.src = '../imgs/segredo-fallback.svg';
+      }
+    });
+    function closeViewer() {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.closeParentIframe === 'function') {
+          window.parent.closeParentIframe();
+          return;
+        }
+      } catch (e) {
+        // fallback
+      }
+      // if no parent close method, navigate back
+      window.history.back();
+    }
+    // hide the viewer close button if this page is embedded (parent will provide a separate close)
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent.closeParentIframe === 'function') {
+        const closeBtn = document.querySelector('.close');
+        if (closeBtn) closeBtn.style.display = 'none';
+      }
+    } catch (e) {}
+    // allow click on image to toggle closing
+    img.addEventListener('click', closeViewer);
+  </script>
+</body>
+</html>

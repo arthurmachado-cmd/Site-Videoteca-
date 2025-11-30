@@ -1,0 +1,373 @@
+:root{
+  --bg:#f4f7fb;
+  --nav:#ffffff;
+  --nav-dark: #0b2e83; /* dark blue for navbar to match page gradients */
+  --accent:#5b6df6;
+  --text:#1f2937;
+  --surface:#ffffff;
+  --glass:rgba(255,255,255,0.06);
+  --shadow:0 8px 30px rgba(2,6,23,0.08);
+  /* default banner fade colors (JS will override per-banner) */
+  /* Banner fade variables now match requested color #7582dd */
+  --banner-fade-color: rgba(117,130,221,0.92); /* #7582dd with 0.92 alpha */
+  --banner-fade-color-mid: rgba(117,130,221,0.6); /* mid alpha */
+  --banner-fade-color-transparent: rgba(117,130,221,0); /* transparent */
+  --muted:#6b7280;
+  --muted-dark:#9aa4bf;
+  --muted-on-dark:#cbd6ff;
+  --glass-white:rgba(255,255,255,0.85);
+  --nav-height:64px;
+  --accent-2:#9e8bff;
+  --glass-dark: rgba(0,0,0,0.36);
+  /* Font stack variables */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-heading: 'Poppins', var(--font-sans);
+}
+
+/* Google Fonts: Poppins (heading) & Inter (body) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+html,body{height:100%;min-height:100vh;margin:0;font-family:var(--font-sans);background:var(--bg);color:var(--text);overflow-x:hidden}
+/* Improved font rendering */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Hide scrollbars visually but keep scrolling functionality (cross-browser) */
+html, body, main, .iframe-container, .iframe-container iframe, .popup { 
+  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none; /* Firefox */
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar, main::-webkit-scrollbar, .iframe-container::-webkit-scrollbar, .iframe-container iframe::-webkit-scrollbar, .popup::-webkit-scrollbar { 
+  width: 0; height: 0; display: none; /* Chrome, Edge, Safari */
+}
+
+/* Optional: on focus/hover show a subtle overlay or allow user to still scroll normally by showing custom scrollbar (uncomment to show) */
+/* .hide-scrollbar-on-hover:hover::-webkit-scrollbar { width: 8px; } */
+
+/* Prevent body scrolling when overlay/popup is open (used by JS) */
+.no-scroll { overflow: hidden !important; height: 100vh !important; }
+
+/* Twin scrollbar (Top and Bottom) */
+/* Twin scrollbar removed — kept hidden by native scrollbar CSS above. */
+
+/* page-specific subtle body gradients */
+/* page-specific subtle body gradients (blue -> black as requested) */
+body.page-areas{background:linear-gradient(180deg,#5b6df6 0%, #000000 100%); color:#ffffff;min-height:100vh;background-attachment:fixed;background-size:cover;background-repeat:no-repeat}
+body.page-conceitos{background:linear-gradient(180deg,#3d6df6 0%, #000000 100%); color:#ffffff;min-height:100vh;background-attachment:fixed;background-size:cover;background-repeat:no-repeat}
+body.page-medidas{background:linear-gradient(180deg,#2b4cf6 0%, #000000 100%); color:#ffffff;min-height:100vh;background-attachment:fixed;background-size:cover;background-repeat:no-repeat}
+
+/* Index page gradient (same as page-areas) */
+body.page-index{background:linear-gradient(180deg,#5b6df6 0%, #000000 100%); color:#ffffff;min-height:100vh;background-attachment:fixed;background-size:cover;background-repeat:no-repeat}
+
+/* Maintain nav color and readability on index page */
+body.page-index #barra .links a{color:#ffffff}
+body.page-index #barra .popup a{color:#ffffff}
+body.page-index #barra .cta.inverted{color:#ffffff;border:1px solid rgba(255,255,255,0.06)}
+
+/* Index overlays and hero colors */
+body.page-index .banner-container + .page-intro{background: rgba(0,0,0,0.36); color:#ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.45)}
+body.page-index .banner-container + header .hero-text h1, body.page-index .banner-container + header .hero-text p{color:#ffffff}
+body.page-index .hero-text h1, body.page-index .hero-text p{color:#ffffff}
+
+/* Keep team member name readable */
+/* Keep the team member names black on index page (user preference) */
+body.page-index .team-member .member-name{color:var(--text)}
+/* If the team members are ever shown in a popup on index, keep names dark */
+body.page-index .popup .team-member .member-name{color:var(--text)}
+
+/* Make hero titles and paragraphs readable on dark body gradients */
+body.page-areas .hero-text h1, body.page-areas .hero-text p { color: #ffffff }
+body.page-conceitos .hero-text h1, body.page-conceitos .hero-text p { color: #ffffff }
+body.page-medidas .hero-text h1, body.page-medidas .hero-text p { color: #ffffff }
+
+main{padding:24px;max-width:1100px;margin:0 auto}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;background:#000;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:999;box-shadow:0 6px 30px rgba(2,6,23,0.24);border-bottom:1px solid rgba(255,255,255,0.04)}
+.nav-left{display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;color:var(--accent);font-size:1.05rem;font-family:var(--font-heading);letter-spacing:0.6px}
+.links{display:flex;gap:12px;align-items:center}
+.links a{color:#ffffff;text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:600;letter-spacing:0.3px;text-transform:none;font-size:0.92rem;transition:transform .18s ease, box-shadow .18s ease, background .12s ease;position:relative}
+.links a::after{content:'';position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:transparent;border-radius:4px;transition:all .18s ease}
+.links a:hover::after{background:linear-gradient(90deg,var(--accent),#9e8bff);transform:translateY(-2px)}
+.links a:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:2px}
+
+/* Accessible focus for links and buttons */
+a:focus, button:focus{outline:3px solid rgba(91,109,246,0.14);outline-offset:3px;box-shadow:0 6px 24px rgba(91,109,246,0.06)}
+.links a:hover{background:rgba(255,255,255,0.06);transform:translateY(-1px)}
+
+.nav-right{display:flex;align-items:center;gap:8px;position:relative}
+#toggle-btn{background:transparent;border:0;padding:10px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.menu-icon{width:48px;height:48px;display:inline-block;object-fit:contain;background:#ffffff;padding:10px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,0.16);transition:transform .18s ease, box-shadow .18s ease}
+#toggle-btn{background:transparent;border:0;padding:14px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.menu-icon:hover{transform:translateY(-2px) rotate(-2deg);box-shadow:0 12px 32px rgba(0,0,0,0.16)}
+#toggle-btn{background:transparent;border:0;padding:10px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+
+.popup{position:absolute;/* open to the left of the button by default */right:calc(100% + 8px);top:50%;background:#000;padding:10px;border-radius:12px;box-shadow:0 14px 40px rgba(2,6,23,0.28);display:flex;gap:8px;opacity:0;transform:translateY(-50%) translateX(8px);pointer-events:none;transition:all .22s cubic-bezier(.2,.9,.2,1);border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(6px)}
+.popup a{display:block;padding:9px 14px;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;transition:background .15s ease;text-transform:none}
+.popup a:hover{background:rgba(255,255,255,0.06)}
+.popup.show{opacity:1;transform:translateY(-50%) translateX(0) scale(1.02);pointer-events:auto}
+.popup{min-width:180px}
+
+/* HERO */
+.hero{margin-top:84px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+.hero:not(.reveal){opacity:0;transform:translateY(8px);transition:opacity .6s ease, transform .6s ease}
+.hero.reveal{opacity:1;transform:none}
+.hero img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:var(--shadow);transition:transform .26s ease}
+.hero img:hover{transform:scale(1.02)}
+.hero-text{padding:18px;position:relative;z-index:2}
+.hero .hero-text h1{font-size:2rem}
+.hero .hero-text p{font-size:1.05rem}
+.hero-text::before{content:'';position:absolute;left:-18px;right:-18px;top:0;bottom:0;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));z-index:-1;border-radius:10px}
+.hero-text h1{margin:0 0 10px;font-size:1.9rem;font-family:var(--font-heading);font-weight:800;letter-spacing:0.2px}
+/* Headings: use heading font by default */
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);margin:0}
+/* Page-specific heading fonts */
+/* Using global heading font (Poppins) for all pages */
+.hero-text p{margin:0 0 12px;color:var(--muted);line-height:1.45}
+.cta{display:inline-block;padding:10px 18px;background:linear-gradient(135deg,var(--accent),#9e8bff);color:white;border-radius:10px;text-decoration:none;box-shadow:0 10px 30px rgba(91,109,246,0.14);font-weight:700;transition:transform .18s ease, box-shadow .18s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(91,109,246,0.14)}
+.cta:active{transform:translateY(0)}
+.cta:focus-visible{outline:3px solid rgba(154,137,255,0.18);outline-offset:4px}
+
+/* helper styles for explanation + CTA image */
+.how-it-works{margin:0 0 12px;color:var(--muted);font-size:1rem;line-height:1.4}
+.cta-image-link{
+  display:inline-block;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cta-image-link:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(2,6,23,0.12)}
+.cta-image{width:48px;height:48px;border-radius:8px;display:block}
+
+/* small screens */
+@media (max-width:420px){
+  .links{display:none}
+  /* on very small screens open below as a column */
+  .popup{right:8px;left:auto;top:56px;min-width:160px;flex-direction:column;transform:none}
+  /* Slightly smaller menu button on tiny screens to conserve nav real estate */
+  .menu-icon{width:32px;height:32px;padding:6px;border-radius:10px}
+  #toggle-btn{padding:10px}
+  .hero-text h1{font-size:1.3rem}
+  nav{height:56px}
+  .hero{margin-top:72px}
+  /* popup overlay for mobile */
+  .popup{position:fixed;left:0;right:0;top:var(--nav-height);bottom:0;min-width:100%;padding:18px;background:#000;border-radius:0;display:flex;flex-direction:column;opacity:1;transform:none;pointer-events:auto;z-index:9999;overflow:auto}
+  .popup a{padding:14px;color:#ffffff;font-size:1.05rem}
+  /* CTA / Image size for mobile */
+  .cta{padding:12px 18px;font-size:1.02rem;border-radius:12px}
+  .cta-image{width:48px;height:48px}
+  /* hero: compact on small screens */
+  .hero{gap:10px;margin-top:64px}
+  .hero .hero-text{padding:12px}
+  .hero .hero-text h1{font-size:1.4rem}
+  .hero .hero-text p{font-size:0.98rem}
+  .hero img, .hero video{width:100%;height:auto;border-radius:8px}
+  /* team: ensure single column layout */
+  .team-list{grid-template-columns:1fr}
+  .team-member{gap:10px;padding:10px}
+  .team-member .avatar{width:44px;height:44px}
+  .iframe-container{top:var(--nav-height)}
+}
+
+@media (min-width:421px) and (max-width:760px){
+  .links{display:none}
+  /* medium mobile/tablet: open to the left (vertically centered) */
+  .popup{right:calc(100% + 8px);top:50%;min-width:160px;flex-direction:column;transform:translateY(-50%) translateX(8px)}
+  .hero-text h1{font-size:1.3rem}
+  nav{height:56px}
+  .hero{margin-top:72px}
+  /* medium devices: popup as overlay but inset */
+  .popup{position:fixed;left:8px;right:8px;top:var(--nav-height);bottom:8px;padding:12px;border-radius:12px;display:flex;flex-direction:column;opacity:1;transform:none;pointer-events:auto;overflow:auto}
+  .popup a{padding:12px;font-size:1rem}
+  .hero img, .hero video{width:100%;height:auto}
+  .cta{padding:10px 16px}
+}
+
+/* large screens */
+@media (min-width:761px){
+  /* Keep toggle visible on desktop and show popup as dropdown near the button */
+  .popup{position:absolute;right:calc(100% + 8px);top:50%;display:flex;gap:12px;opacity:0;transform:translateY(-50%) translateX(8px);pointer-events:none;background:#000;box-shadow:0 8px 30px rgba(2,6,23,0.08);padding:8px;border-radius:10px}
+  .popup.show{opacity:1;transform:translateY(-50%) translateX(0) scale(1.02);pointer-events:auto}
+  /* layout for larger screens */
+  .hero{grid-template-columns:1fr 420px}
+  .hero img, .hero video{order:1}
+  .hero-text{order:2}
+
+  /* inverted hero: text left (narrow), image right (large) */
+  .hero.inverted{grid-template-columns:420px 1fr}
+  .hero.inverted .hero-text{order:1}
+  .hero.inverted img, .hero.inverted video{order:2;width:100%;height:auto}
+}
+
+@media (min-width:761px){
+  .hero-text h1{font-size:2.4rem;line-height:1.08}
+  .hero-text p{font-size:1.05rem}
+}
+
+/* utilities */
+.container{margin-top: 50px;}
+.container{padding:18px}
+.page-header{max-width:900px;margin:36px auto}
+.page-header h1{margin:0 0 8px}
+
+/* Intro text for top of each content page */
+.page-intro{
+  max-width:900px;
+  margin:20px auto 10px;
+  padding:6px 18px;
+  color:#ffffff;
+  text-align:center;
+  font-size:1rem;
+  font-weight:600;
+}
+/* Improve contrast for text directly below banner (where the fade overlay starts) */
+.banner-container + .page-intro{color:#071024;font-weight:700;margin-top:-84px;position:relative;z-index:5;padding:12px 20px;border-radius:12px;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(2,6,23,0.08)}
+/* Adjust overlay spacing for small screens */
+@media (max-width:760px){
+  .banner-container + .page-intro{margin-top:-56px;padding-top:8px;padding-bottom:8px}
+}
+@media (max-width:420px){
+  .banner-container + .page-intro{margin-top:-44px;padding-top:6px;padding-bottom:6px}
+}
+.banner-container + .page-intro p{color:#071024}
+/* If a header hero is immediately after banner (no .page-intro), darken hero paragraph only */
+.banner-container + header .hero-text p{color:#071024;font-weight:700}
+.banner-container + header .hero-text h1{color:#071024;font-weight:800}
+
+/* Darker translucent overlays for pages with dark body gradients */
+body.page-areas .banner-container + .page-intro,
+body.page-conceitos .banner-container + .page-intro,
+body.page-medidas .banner-container + .page-intro{
+  background: rgba(0,0,0,0.36);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+body.page-areas .banner-container + header .hero-text h1,
+body.page-areas .banner-container + header .hero-text p,
+body.page-conceitos .banner-container + header .hero-text h1,
+body.page-conceitos .banner-container + header .hero-text p,
+body.page-medidas .banner-container + header .hero-text h1,
+body.page-medidas .banner-container + header .hero-text p{
+  color: #ffffff;
+}
+
+/* Translucent overlay for hero text when header follows a banner */
+.banner-container + header .hero-text{
+  position:relative;
+  z-index:5;
+  margin-top:-84px;
+  padding:12px 18px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.82);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  box-shadow:0 8px 24px rgba(2,6,23,0.06);
+}
+@media (max-width:760px){
+  .banner-container + header .hero-text{margin-top:-56px;padding:10px}
+}
+@media (max-width:420px){
+  .banner-container + header .hero-text{margin-top:-44px;padding:8px}
+}
+
+/* Collaborators card */
+#colaboradores{background:#ffffff;border:1px solid rgba(16,24,40,0.06);border-radius:12px;padding:18px;max-width:900px;margin:28px auto;box-shadow:0 8px 30px rgba(2,6,23,0.06);transition:transform .18s ease, box-shadow .18s ease}
+#colaboradores:hover{transform:translateY(-6px);box-shadow:0 18px 60px rgba(2,6,23,0.12)}
+#colaboradores h2{text-align:center;margin:0 0 8px}
+/* On index page, show the collaborators heading in the dark site text color */
+body.page-index #colaboradores h2{color:var(--text)}
+/* If the collaborators card is rendered inside a popup on index, keep heading dark */
+body.page-index .popup #colaboradores h2{color:var(--text)}
+#colaboradores p{margin:0 0 8px;color:var(--muted);text-align:center}
+.team-list{list-style:none;padding:0;margin:12px auto;display:grid;grid-template-columns:1fr;gap:10px 18px;max-width:700px}
+.team-member{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--surface);box-shadow:0 8px 30px rgba(2,6,23,0.06);transition:transform .18s ease}
+.team-member .avatar{width:52px;height:52px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5b6df6,#9e8bff);color:white;font-weight:700;font-size:1rem;border:3px solid rgba(255,255,255,0.08);overflow:hidden}
+.team-member .avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.team-member .member-name{font-weight:800;color:var(--text)}
+.team-member:hover{transform:translateY(-6px)}
+.team-member .avatar{width:52px;height:52px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5b6df6,#9e8bff);color:white;font-weight:700;font-size:1rem}
+.team-member .member-name{font-weight:800;color:var(--text)}
+body.page-areas .team-member .member-name,
+body.page-conceitos .team-member .member-name,
+body.page-medidas .team-member .member-name{color:#ffffff}
+
+@media (min-width:761px){
+  .team-list{grid-template-columns:repeat(2,1fr)}
+}
+
+/* responsive iframe container for embedded pages (Áreas) */
+.iframe-container{display:none}
+.iframe-container.hidden{display:none}
+
+/* when visible, make iframe fill the viewport below the navbar */
+.iframe-container:not(.hidden){display:block;position:fixed;top:var(--nav-height);left:0;right:0;bottom:0;border-radius:0;overflow:hidden;background:#000;box-shadow:none;z-index:900}
+/* ensure iframe occupies the available viewport height minus the nav across screens */
+.iframe-container:not(.hidden){height:calc(100vh - var(--nav-height));}
+.iframe-container{transition:opacity .24s ease, transform .24s ease}
+.iframe-container iframe{width:100%;height:100%;border:0;display:block}
+
+/* iframe close button */
+.iframe-close{position:absolute;right:14px;top:14px;background:rgba(255,255,255,0.92);color:#071024;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;z-index:902;font-weight:700;backdrop-filter:blur(6px);transition:transform .18s ease}
+.iframe-close:hover{transform:translateY(-2px)}
+.iframe-close:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+
+@media (min-width:1000px){
+  /* kept for compatibility if needed */
+}
+
+/* adjust nav height variable on small screens */
+@media (max-width:760px){
+  :root{--nav-height:56px}
+}
+#banner_area{margin-top:var(--nav-height);border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.08);width:100%;height:30vh;display:block}
+
+/* Container used to render a downward gradient fade from the banner */
+.banner-container{position:relative;display:block;overflow:visible;border-radius:10px}
+.banner-container img{display:block;width:100%;height:30vh;object-fit:cover;border-radius:inherit}
+.banner-container::after{content:'';position:absolute;left:0;right:0;top:100%;height:260px;background:linear-gradient(180deg,var(--banner-fade-color) 0%,var(--banner-fade-color-mid) 30%,var(--banner-fade-color-transparent) 100%);pointer-events:none;z-index:0}
+
+/* small general card helper */
+.card{background:var(--surface);border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+
+/* Footer: subtle and clear */
+.site-footer{background:linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0));padding:32px 18px;margin-top:48px;border-radius:10px;color:var(--muted);text-align:center;backdrop-filter: blur(4px);border-top:1px solid rgba(255,255,255,0.02)}
+.site-footer a{color:var(--accent);font-weight:700}
+
+/* Modal / question styles */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(2,6,23,0.5);z-index:1000}
+
+/* Ensure the main content appears above banner fades */
+main{position:relative;z-index:1}
+.modal.hidden{display:none}
+.modal-content{background:var(--nav);color:var(--text);padding:20px;border-radius:12px;max-width:720px;width:100%;box-shadow:0 20px 50px rgba(2,6,23,0.24);border:1px solid rgba(255,255,255,0.02)}
+.modal-content{max-height:calc(100vh - var(--nav-height) - 80px);overflow:auto}
+.modal-content{position:relative}
+.sr-only{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.modal-close{position:absolute;right:18px;top:18px;background:transparent;border:0;font-size:1.4rem;cursor:pointer}
+.question-text{margin:8px 0 14px;color:var(--muted)}
+.option{display:block;padding:8px 10px;margin:6px 0;border-radius:8px;cursor:pointer;border:1px solid rgba(11,15,24,0.04)}
+.option input{margin-right:8px}
+.option.correct{background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.25)}
+.option.wrong{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2)}
+.modal-actions{display:flex;gap:8px;margin-top:14px}
+.result{margin-top:12px;font-weight:700}
+.cta.inverted{background:transparent;border:1px solid rgba(255,255,255,0.08);color:#ffffff;padding:8px 12px}
+
+/* Color overrides for dark gradient pages */
+/* keep nav text color unchanged on gradient pages */
+body.page-areas #barra .links a, body.page-conceitos #barra .links a, body.page-medidas #barra .links a{color:#ffffff}
+body.page-areas #barra .popup a, body.page-conceitos #barra .popup a, body.page-medidas #barra .popup a{color:#ffffff}
+body.page-areas #barra .cta.inverted, body.page-conceitos #barra .cta.inverted, body.page-medidas #barra .cta.inverted{color:#ffffff;border:1px solid rgba(255,255,255,0.06)}
+
+@media (max-width:760px){
+  /* Avoid fixed background on small devices (improves performance and avoids artifacts) */
+  body.page-areas, body.page-conceitos, body.page-medidas, body.page-index{background-attachment:scroll}
+}
+
+/* keep other UI elements readable on gradient pages */
+body.page-areas .popup a, body.page-conceitos .popup a, body.page-medidas .popup a{color:#ffffff}
+body.page-areas .cta.inverted, body.page-conceitos .cta.inverted, body.page-medidas .cta.inverted{color:#ffffff;border:1px solid rgba(255,255,255,0.06)}

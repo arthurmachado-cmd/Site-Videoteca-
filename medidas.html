@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medidas — Videoteca</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="page-medidas">
+  <nav id="barra" class="expanded" role="navigation" aria-label="Menu principal">
+    <div id="esquerda" class="nav-left">
+      <div class="links" id="links-desktop">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+
+    <div id="direita" class="nav-right">
+      <button id="toggle-btn" aria-expanded="false" aria-controls="popup" aria-label="Abrir menu">
+        <img class="menu-icon" src="https://cdn-icons-png.flaticon.com/512/4344/4344987.png" alt="Menu">
+      </button>
+      <div id="popup" class="popup" aria-hidden="true" role="menu">
+        <a href="areas.html">Áreas</a>
+        <a href="conceitos.html">Conceitos</a>
+        <a href="medidas.html">Medidas</a>
+        <a href="imgs/segredo.jpg" data-secret="imgs/segredo.jpg" aria-label="Segredo">Segredo</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner-container">
+    <img id="banner_area" src="imgs/4.png" alt="Banner inicial">
+  </div>
+
+  <main>
+    <section class="page-intro" aria-hidden="false">
+      <p>Medidas estatísticas são valores que representam um conjunto de dados, são elas as medidas de tendencia central (Moda, média e mediana) e de dispersão (Amplitude, variância e Desvio Padrão).</p>
+    </section>
+    <!-- Top summary hero removed as requested by user: 'Principais Medidas Estatísticas' -->
+
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Média</h1>
+        <p>A soma de todos os valores dividida pelo número total de valores.</p>
+        <a class="cta" href="#" data-question="medidas-1">Questões</a>
+      </div>
+      <video id="video-media" src="imgs/Media.mp4" controls onclick="this.requestFullscreen()" style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Mediana</h1>
+        <p>O valor do meio quando os dados são ordenados (do menor para o maior).</p>
+        <a class="cta" href="#" data-question="medidas-2">Questões</a>
+      </div>
+      <video id="video-mediana" src="imgs/Mediana.mp4" controls onclick="this.requestFullscreen()" style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Moda</h1>
+        <p>O valor que aparece com maior frequência no conjunto de dados.</p>
+        <a class="cta" href="#" data-question="medidas-3">Questões</a>
+      </div>
+      <video id="video-moda" src="imgs/Moda.mp4" controls onclick="this.requestFullscreen()" style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Amplitude</h1>
+        <p>Essa medida de dispersão é definida como a diferença entre a maior e a menor observação de um conjunto de dados.</p>
+        <a class="cta" href="#" data-question="medidas-4">Questões</a>
+      </div>
+      <video id="video-amplitude" src="imgs/Amplitude.mp4" controls onclick="this.requestFullscreen()" style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Variância</h1>
+        <p>Mede o quão distantes os valores estão da média, em média, ao quadrado.</p>
+        <a class="cta" href="#" data-question="medidas-5">Questões</a>
+      </div>
+      <video id="video-variancia" src="imgs/Variancia.mp4" controls onclick="this.requestFullscreen()" style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);"></video>
+    </header>
+    <header class="hero inverted">
+      <div class="hero-text">
+        <h1>Desvio Padrão</h1>
+        <p>A raiz quadrada da variância. Indica a distância média entre cada ponto de dado e a média, sendo útil para identificar valores atípicos.</p>
+        <a class="cta" href="#" data-question="medidas-6">Questões</a>
+      </div>
+      <video id="video-desvio-padrao" src="imgs/Desvio Padrao.mp4" controls onclick="this.requestFullscreen()" style="cursor:pointer; width:100%; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08);"></video>
+    </header>
+  </main>
+  <section id="medidas-section" class="container">
+    <div class="iframe-container hidden" aria-hidden="true">
+      <button id="iframe-close" class="iframe-close" aria-label="Fechar visualizador">×</button>
+      <iframe id="areas-frame" name="areas-frame" src="" title="Medidas — Videoteca"></iframe>
+    </div>
+  </section>
+  <!-- Question modal for quick practice (local to medidas) -->
+  <div id="question-modal" class="modal hidden" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="question-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Fechar">×</button>
+      <h2 id="question-title">Questão rápida</h2>
+      <p class="question-text"></p>
+      <form id="question-form">
+        <fieldset>
+          <legend class="sr-only">Opções</legend>
+        </fieldset>
+        <div class="modal-actions">
+          <button id="check-answer" type="button" class="cta" disabled>Verificar</button>
+          <button id="close-answer" type="button" class="cta inverted">Fechar</button>
+        </div>
+      </form>
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+  </div>
+  <script>
+    // local question modal logic for medidas
+    (function (){
+      const questionBank = {
+        'medidas-1': { 
+          text: 'A média aritmética de um conjunto de dados representa:', 
+          options: [
+            'O valor que aparece com maior frequência.',
+            'A soma de todos os valores dividida pelo número de elementos.',
+            'O valor do meio quando os dados estão ordenados.',
+            'O maior valor menos o menor valor.',
+            'A raiz quadrada da variância.'
+          ], 
+          correct: 'B' 
+        },
+        'medidas-2': { 
+          text: 'A mediana é definida como:', 
+          options: [
+            'A diferença entre o maior e o menor valor.',
+            'O valor mais frequente no conjunto de dados.',
+            'O valor central quando os dados estão ordenados.',
+            'A soma dos valores dividida pelo total de dados.',
+            'A medida que indica o quanto os dados variam em torno da média.'
+          ], 
+          correct: 'C' 
+        },
+        'medidas-3': { 
+          text: 'A moda representa:', 
+          options: [
+            'O valor que aparece com mais frequência.',
+            'O valor central de uma distribuição ordenada.',
+            'A medida que mede a dispersão em torno da média.',
+            'O valor obtido pela soma dos dados.',
+            'A raiz quadrada da variância.'
+          ], 
+          correct: 'A' 
+        },
+        'medidas-4': { 
+          text: 'A amplitude de um conjunto de dados corresponde a:', 
+          options: [
+            'O quadrado do desvio padrão.',
+            'A diferença entre o maior e o menor valor.',
+            'A média dos desvios em relação ao valor central.',
+            'A quantidade de valores repetidos.',
+            'O valor central quando os dados estão ordenados.'
+          ], 
+          correct: 'B' 
+        },
+        'medidas-5': { 
+          text: 'A variância mede:', 
+          options: [
+            'A distância média dos valores até a mediana.',
+            'O valor mais repetido no conjunto.',
+            'O quão distantes os valores estão da média, em média, ao quadrado.',
+            'A diferença entre o maior e o menor valor.',
+            'O valor que melhor representa a tendência central.'
+          ], 
+          correct: 'C' 
+        },
+        'medidas-6': { 
+          text: 'O desvio padrão é:', 
+          options: [
+            'A raiz quadrada da variância.',
+            'A soma dos valores divididos pelo número de elementos.',
+            'O valor que aparece com maior frequência.',
+            'A diferença entre o maior e o menor valor.',
+            'A medida que sempre é igual à média.'
+          ], 
+          correct: 'A' 
+        }
+      };
+      const modal = document.getElementById('question-modal');
+      if (!modal) return;
+      const openCtas = document.querySelectorAll('.cta[data-question]');
+      const closeBtn = modal.querySelector('.modal-close');
+      const checkBtn = document.getElementById('check-answer');
+      const closeAnswer = document.getElementById('close-answer');
+      const form = document.getElementById('question-form');
+      const result = document.getElementById('result');
+      let currentQuestion = null;
+      let answered = false;
+      function renderQuestion(qid) {
+        const qobj = questionBank[qid];
+        if (!qobj) return;
+        currentQuestion = qid;
+        const title = document.getElementById('question-title');
+        const qtext = modal.querySelector('.question-text');
+        title.textContent = 'Questão rápida';
+        qtext.textContent = qobj.text;
+        const fieldset = form.querySelector('fieldset');
+        let html = '<legend class="sr-only">Opções</legend>';
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').slice(0, qobj.options.length);
+        qobj.options.forEach((opt, idx) => {
+          const letter = letters[idx];
+          html += `<label class="option"><input type="radio" name="answer" value="${letter}"> ${letter}) ${opt}</label>`;
+        });
+        fieldset.innerHTML = html;
+      }
+      function showModal(qid) { if (qid) renderQuestion(qid); modal.classList.remove('hidden'); modal.setAttribute('aria-hidden','false'); result.textContent=''; form.reset(); modal.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct','wrong')); checkBtn.disabled=false; checkBtn.style.display=''; answered=false; form.querySelectorAll('input[name="answer"]').forEach(i => i.disabled=false);} 
+      function hideModal(){ modal.classList.add('hidden'); modal.setAttribute('aria-hidden','true'); }
+      openCtas.forEach(a => a.addEventListener('click',(e)=>{ const qid = a.getAttribute('data-question'); e.preventDefault(); if (qid) showModal(qid); else showModal(); }));
+      closeBtn.addEventListener('click', hideModal); closeAnswer.addEventListener('click', hideModal);
+      form.addEventListener('change', () => { const checked = form.querySelector('input[name="answer"]:checked'); if (!answered) { checkBtn.disabled = false; result.textContent=''; modal.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong')); checkBtn.style.display=''; } });
+      checkBtn.addEventListener('click', ()=>{ const checked = form.querySelector('input[name="answer"]:checked'); if (!checked){ result.textContent='Por favor escolha uma alternativa'; result.style.color='#ef4444'; return; } const val = checked.value; modal.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong')); const label = checked.closest('label'); const qobj = questionBank[currentQuestion]; const correctValue = qobj ? qobj.correct : null; if (val===correctValue){ label.classList.add('correct'); result.textContent='Correto! Parabéns.'; result.style.color='#16a34a'; const correctLabel = form.querySelector('input[value="'+correctValue+'"]')?.closest('label'); if (correctLabel) { const correctText = correctLabel.textContent.trim(); result.innerHTML='<span style="color:#16a34a">Correto! Parabéns.</span><div>Gabarito: <strong>'+correctText+'</strong></div>'; } } else { label.classList.add('wrong'); result.textContent='Incorreto. Tente novamente.'; result.style.color='#ef4444'; form.querySelectorAll('input[name="answer"]').forEach(i => i.disabled = false); checkBtn.disabled = true;} if (val === correctValue){ if (form.querySelector('input[value="'+correctValue+'"]').closest('label')) form.querySelector('input[value="'+correctValue+'"]').closest('label').classList.add('correct'); checkBtn.style.display='none'; answered=true; } });
+    })();
+  </script>
+  <script src="index.js"></script>
+  <script>
+    function openParentImage(src) {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.openInParentIframe === 'function') {
+          window.parent.openInParentIframe(src);
+          return;
+        }
+      } catch (e) {
+        // cross-origin or other error — fall through to opening directly
+      }
+      // fallback: open image directly in this document (same behavior when viewed standalone)
+      // Open the same image viewer page we use on index when not embedded in a parent iframe
+      const viewer = 'pages/image-viewer.html?src=' + encodeURIComponent(src);
+      window.location.href = viewer;
+    }
+  </script>
+  <script>
+    // Hide nav when embedded in parent iframe to avoid duplicated menu
+    if (window.self !== window.top) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.getElementById('barra');
+        if (nav) nav.style.display = 'none';
+        document.documentElement.style.setProperty('--nav-height', '0px');
+        document.body.style.paddingTop = '0';
+      });
+    }
+  </script>
+  <script>
+    // Ensure alternating hero layout (left/right) even if sections are removed/added.
+    document.addEventListener('DOMContentLoaded', () => {
+      const recalcHeaders = () => {
+        const headers = Array.from(document.querySelectorAll('main header'));
+        headers.forEach((hdr, i) => {
+          if (i % 2 === 0) {
+            hdr.classList.remove('inverted');
+            if (!hdr.classList.contains('hero')) hdr.classList.add('hero');
+          } else {
+            hdr.classList.add('inverted');
+            if (!hdr.classList.contains('hero')) hdr.classList.add('hero');
+          }
+        });
+      };
+      recalcHeaders();
+      const mainNode = document.querySelector('main');
+      if (mainNode && window.MutationObserver) {
+        const mo = new MutationObserver(recalcHeaders);
+        mo.observe(mainNode, { childList: true, subtree: true });
+      }
+    });
+  </script>
+</body>
+</html>

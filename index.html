@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estatísticas Mais Fáceis!</title>
+  <link rel="stylesheet" href="estilo.css">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    .hero-text {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Centers horizontally */
+      justify-content: center; /* Centers vertically */
+      width: 100%; /* Ensures it spans the full width of the container */
+    }
+    /* Center the hero text horizontally on index page (overrides grid cols) */
+    @media (min-width: 761px) {
+      #index-hero { grid-template-columns: 1fr; }
+      #index-hero .hero-text { justify-self: center; max-width: 760px; margin-inline: auto; }
+      /* Larger headline and paragraph for the index hero */
+      #index-hero .hero-text h1 { font-size: 2.05rem; line-height: 1.1; }
+      #index-hero .hero-text p { font-size: 1.15rem; }
+      /* Reduce the book icon/button size */
+      #index-hero .cta-image { width: 36px; height: 36px; }
+      /* Slightly reduce spacing so the smaller icon looks good with the new layout */
+      #index-hero .hero-text { gap: 8px; }
+    }
+    /* Tweak sizes on small screens so the headline remains prominent without overflowing */
+    @media (max-width: 760px) {
+      #index-hero .hero-text h1 { font-size: 1.4rem; }
+      #index-hero .hero-text p { font-size: 1rem; }
+      #index-hero .cta-image { width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body class="page-index">
+  <nav id="barra" class="expanded" role="navigation" aria-label="Menu principal">
+    <div id="esquerda" class="nav-left">
+      <div class="links" id="links-desktop">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+
+    <div id="direita" class="nav-right">
+      <button id="toggle-btn" aria-expanded="false" aria-controls="popup" aria-label="Abrir menu">
+        <img class="menu-icon" src="https://cdn-icons-png.flaticon.com/512/4344/4344987.png" alt="Menu">
+      </button>
+      <div id="popup" class="popup" aria-hidden="true" role="menu">
+        <a href="areas.html">Áreas</a>
+        <a href="conceitos.html">Conceitos</a>
+        <a href="medidas.html">Medidas</a>
+        <a href="imgs/segredo.jpg" data-secret="imgs/segredo.jpg" aria-label="Segredo">Segredo</a>
+      </div>
+    </div>
+  </nav>
+
+<main>
+  <header class="hero" id="index-hero">
+    <div class="hero-text">
+      <h1>Projeto Pedagógico — Videoteca de Estatística</h1>
+      <p>Este site é um projeto pedagógico para a nota de Matemática (Videoteca). Aqui explicamos conceitos de estatística com exemplos práticos, linguagem acessível e materiais visuais para ajudar no aprendizado.</p>
+      <p class="how-it-works">Para navegar pelos assuntos de estatística, clique no ícone do livro no canto superior direito, ele vai abrir um menu com os três tópicos do assunto e um segredo. Ao clicar no em qualquer um dos assuntos, você será redirecionado para a página correspondente, onde você vê um vídeo curto explicando o assunto e pode clicar num botão ao lado pra fazer uma questão sobre o assunto. Você também pode clicar no botão abaixo e ir direto para a página "Áreas da Estatística" que é o assunto que recomendamos começar por.</p>
+      <a class="cta-image-link" href="areas.html" data-question="index-1" aria-label="Ir para Áreas">
+        <img class="cta-image" src="https://cdn-icons-png.flaticon.com/512/4344/4344987.png" alt="Botão do livro - ir para Áreas">
+      </a>
+    </div>
+  </header>
+  <!-- Time / Colaboradores (slightly below the hero) -->
+    <section id="colaboradores" class="container page-header" aria-labelledby="time9-title">
+      <h2 id="time9-title">Time 9 — Colaboradores</h2>
+      <p class="team-intro">Integrantes do Time 9:</p>
+      <ul class="team-list">
+      <li class="team-member"><img class="avatar" src="imgs/Avatars/arthur.jpg" alt="Arthur Machado"><span class="member-name">Arthur Machado</span></li>
+      <li class="team-member"><img class="avatar" src="imgs/Avatars/breno.jpg" alt="Breno Costa"><span class="member-name">Breno Costa</span></li>
+      <li class="team-member"><img class="avatar" src="imgs/Avatars/emilly.jpg" alt="Emilly Maciel"><span class="member-name">Emilly Maciel</span></li>   
+      <li class="team-member"><img class="avatar" src="imgs/Avatars/kaique.jpg" alt="Kaique Alex"><span class="member-name">Kaique Alex</span></li>
+      <li class="team-member"><img class="avatar" src="imgs/Avatars/petrus.jpg" alt="Petrus Guilherme"><span class="member-name">Petrus Guilherme</span></li>
+      </ul>
+    </section>
+  </main>
+  <section id="areas-section" class="container">
+    <div class="iframe-container hidden" aria-hidden="true">
+      <button id="iframe-close" class="iframe-close" aria-label="Fechar visualizador">×</button>
+      <iframe id="areas-frame" name="areas-frame" src="" title="Áreas — Videoteca"></iframe>
+    </div>
+  </section>
+
+  <footer class="site-footer container">
+    <p>© Time 9 — Videoteca de Estatística • Feito com amor para o aprendizado.</p>
+    <p>Projeto pedagógico — Material gratuito e criativo.</p>
+  </footer>
+
+  <script src="index.js"></script>
+  <script>
+    // Parent page fallback used by embedded pages: if someone calls parent.openParentImage(src),
+    // open in the iframe if available otherwise navigate to the viewer page (same behavior as other pages)
+    function openParentImage(src) {
+      try {
+        if (typeof src !== 'string' || src.trim() === '') return;
+        // If iframe is present on this page, use the showIframe helper (if page's script defines it)
+        if (typeof window.showIframe === 'function') {
+          window.showIframe(src);
+          return;
+        }
+      } catch (e) {
+        // ignore and fall back to viewer page below
+      }
+      // fallback: navigate to viewer page for image
+      const imageRE = /\.(jpe?g|png|gif|webp|svg|bmp)(\?.*)?$/i;
+      if (typeof src === 'string' && imageRE.test(src)) {
+        const viewer = 'pages/image-viewer.html?src=' + encodeURIComponent(src);
+        window.location.href = viewer;
+      }
+    }
+  </script>
+  <script>
+    // If this page is loaded inside an iframe, hide the page's own navigation to avoid duplicate headers.
+    if (window.self !== window.top) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.getElementById('barra');
+        if (nav) nav.style.display = 'none';
+        document.documentElement.style.setProperty('--nav-height', '0px');
+        document.body.style.paddingTop = '0';
+      });
+    }
+  </script>
+</body>
+</html>
